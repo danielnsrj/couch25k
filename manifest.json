@@ -1,7 +1,8 @@
 {
   "name": "Couch to 5K",
   "short_name": "C25K",
-  "start_url": "./c25k.html",
+  "start_url": "/couch25k/c25k.html",
+  "scope": "/couch25k/",
   "display": "standalone",
   "background_color": "#2e3440",
   "theme_color": "#88c0d0",
