@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <title>Couch to 5K</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#88c0d0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="C25K">
+  
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+  <h1>Couch to 5K</h1>
+
+  <!-- SWITCH DARK MODE -->
+ <div class="switch">
+  <span></span>
+  <span class="theme-icon" id="themeIcon">☀️</span>
+</div>
+
+
+
+  <div id="status" class="status-neutral">Pronto</div>
+  <div id="timer">00:00</div>
+
+  <select id="weekSelect"></select>
+
+<div class="controls-row">
+  <button onclick="start()">Iniciar</button>
+  <button onclick="pause()">Pausar</button>
+</div>
+  <button onclick="reset()">Reiniciar</button>
+  <button class="btn-danger" onclick="clearProgress()">Limpar progresso</button>
+
+  <div id="progress"></div>
+</div>
+
+<!-- SOM -->
+<audio id="beep">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=">
+</audio>
+
+<!-- TELA DE CONCLUSÃO -->
+<div id="completedScreen" class="completed hidden">
+  <div class="completed-card">
+    <h2>Treino concluído 🎉</h2>
+    <button id="completedOk">OK</button>
+  </div>
+</div>
+
+<!-- SCRIPT PRINCIPAL -->
+<script src="script.js"></script>
+
+
+
+</body>
+</html>
