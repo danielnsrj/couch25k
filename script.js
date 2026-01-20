@@ -152,12 +152,13 @@ let step = 0;
 let time = 0;
 let interval = null;
 let currentKey = "";
+
 function start() {
     if (interval) return; // já está rodando
 
     const week = weekSelect.value;
 
-    // Se estava pausado E a semana não mudou, continua
+    // Se estava pausado E a semana não mudou, continua o treino
     if (
         sequence.length &&
         time > 0 &&
@@ -167,7 +168,7 @@ function start() {
         return;
     }
 
-    // Caso contrário, inicia novo treino da semana selecionada
+    // Iniciar novo treino da semana selecionada
     const treinoIndex = [0, 1, 2].find(i => !localStorage[week + i]);
 
     if (treinoIndex === undefined) {
@@ -180,9 +181,34 @@ function start() {
     step = 0;
     time = sequence[0].s;
 
-    updateStatus(sequence[0].t);
-    interval = setInterval(tick, 1000);
+    // ==== CONTAGEM REGRESSIVA ====
+    startCountdown(() => {
+        updateStatus(sequence[0].t); // barra/status atualiza
+        timerEl.textContent =
+            String(Math.floor(time / 60)).padStart(2, "0") + ":" +
+            String(time % 60).padStart(2, "0");
+        interval = setInterval(tick, 1000);
+    });
 }
+
+/* ===== CONTAGEM REGRESSIVA VISUAL ===== */
+function startCountdown(callback) {
+    const messages = ["Prepare-se", "3", "2", "1", "VAI!"];
+    let index = 0;
+
+    timerEl.textContent = messages[index];
+
+    const countdownInterval = setInterval(() => {
+        index++;
+        if (index < messages.length) {
+            timerEl.textContent = messages[index];
+        } else {
+            clearInterval(countdownInterval);
+            setTimeout(callback, 100); // pequena pausa antes de iniciar
+        }
+    }, 1000);
+}
+
 
 
 function tick() {
